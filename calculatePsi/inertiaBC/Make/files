@@ -1,0 +1,3 @@
+inertiaBC.C
+
+LIB = $(FOAM_LIBBIN)/inertiaBC

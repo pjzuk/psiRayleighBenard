@@ -1,0 +1,3 @@
+integrateFields.C
+
+EXE = $(FOAM_APPBIN)/integrateFields

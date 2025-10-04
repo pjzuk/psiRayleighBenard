@@ -1,0 +1,4 @@
+BCs/fixedShiftedInternalEnergy/fixedShiftedInternalEnergyFvPatchScalarField.C
+idealGasSolver.C
+
+EXE = $(FOAM_APPBIN)/idealGasSolver

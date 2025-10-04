@@ -1,0 +1,25 @@
+This is repository of files created by
+Paweł Jan Żuk 2025
+
+supporting the JFM submitted contribution:
+Global non-equilibrium thermodynamics of stationary states applied to the Rayleigh-Benard convection
+
+License:
+All content is under GNU GPL 3
+
+Repository includes:
+1) constN.mp4 - movie, SI 1 from the contribution
+2) presetTp - foam-extend-4.1 utility to preset pressure and temperature in quiscent gas column under gravity
+2) idealGasSolver - foam-extend-4.1 solver used for numerical calculations in the contribution
+3) calculatePsi - foam-extend-4.1 utility to calculate potential field psi necessary to calculate number Psi
+4) calculatePsi/inertiaBC - foam-extend-4.1 BCs supplementing calculatePsi  (unnecessary for the basic testCase)
+5) integrateFields - foam-extend-4.1 utility to calculate integral of field, can be used to get Psi from field psi
+6) testCase - test case showing all the above features in use
+
+Each utility needs to be compile from inside its respective folder with command
+wmake
+except calculatePsi/inertiaBC, which require
+wmake libso
+
+This will have desired effect only once foam-extend-4.1 environment is properly sourced
+

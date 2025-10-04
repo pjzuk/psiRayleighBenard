@@ -1,0 +1,70 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | foam-extend: Open Source CFD                    |
+|  \\    /   O peration     | Version:     4.1                                |
+|   \\  /    A nd           | Web:         http://www.foam-extend.org         |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ddtSchemes
+{
+    default         Euler;
+    ddt(rho)        Euler;
+    ddt(rho,U)      Euler;
+    ddt(p)          Euler;
+    ddt(psi,p)      Euler;
+    ddt(rho,K)      Euler;//CrankNicolson 1;
+    ddt(rho,e)      Euler;//CrankNicolson 1;
+    ddt(rho,eAverage)      Euler;//CrankNicolson 1;
+    ddt(rho,eSubtractAv)      Euler;//CrankNicolson 1
+}
+
+gradSchemes
+{
+    default         Gauss linear;
+    grad(inertPotHodge) fourth;
+}
+
+divSchemes
+{
+    default         none;
+    div(phi,U)      Gauss linear;
+    div(phiU,p)     Gauss linear;
+    div(phid,p)     Gauss linear;
+    div(phi,e)      Gauss linear;
+    div(phi,eAverage)  Gauss linear;
+    div(phi,eSubtractAv)  Gauss linear
+    div(phi,h)      Gauss linear;
+    div((muEff*dev2(T(grad(U))))) Gauss linear;
+    div(phiv,p)     Gauss linear;
+    div(phi,K)      Gauss linear;
+}
+
+laplacianSchemes
+{   
+    default         Gauss linear uncorrected;
+    laplacian(inertPotHodge)       Gauss cubic fourth;
+}   
+
+interpolationSchemes
+{   
+    default         linear;
+    interpolate(grad(inertPotHodge))   cubic;
+}
+
+snGradSchemes
+{
+    default         uncorrected;
+}
+
+
+// ************************************************************************* //

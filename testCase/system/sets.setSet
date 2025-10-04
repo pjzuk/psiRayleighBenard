@@ -1,0 +1,9 @@
+cellSet ductOne new boxToCell (1e-4 -1e-3 -1e-4)(0.9e-3 0 1e-4)
+cellSet ductTwo new boxToCell (1e-4 0 -1e-4)(0.9e-3 1e-3 1e-4)
+
+faceSet ductOneFace new cellToFace ductOne all
+faceSet ductOneFace subset cellToFace ductTwo all
+
+faceSet ductTwoFace new cellToFace ductTwo all
+faceSet ductTwoFace subset cellToFace ductOne all
+
