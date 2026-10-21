@@ -1,0 +1,3 @@
+LOCAL_OBJECTS = \
+fixedShiftedInternalEnergyFvPatchScalarField.o\
+idealGasSolver.o

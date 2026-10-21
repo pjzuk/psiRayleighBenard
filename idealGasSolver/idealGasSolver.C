@@ -98,34 +98,6 @@ int main(int argc, char *argv[])
 
         }
 
-        //Info << endl;
-    	//Info << "Total internal energy post solve is " << fvc::domainIntegrate(rho*e) << endl;
-        //Info << "Total kinetic energy post solve is  " << fvc::domainIntegrate(rho*K) << endl;
-
-        //Info << nl
-        // << "center of mass at time " 
-        // << runTime.timeName()
-        // << " is "
-        // <<  gSum(rho*Ccells.internalField())/gSum(rho)
-        // << nl << endl;
-
-        //forAll(mesh.boundaryMesh(),patchI)
-        //{
-        //    if (not isA<processorPolyPatch>(mesh.boundaryMesh()[patchI]))
-        //    Info<< "    Integral of p" 
-        //        << " over vector area of patch "
-        //        << mesh.boundaryMesh()[patchI].name() << '[' << patchI << ']' 
-        //        << " at time " 
-        //        << runTime.timeName() 
-        //        << " is "
-        //        << gSum
-        //           (
-        //               mesh.Sf().boundaryField()[patchI]
-        //              *p.boundaryField()[patchI]
-        //           )
-        //        << nl;
-        //}
-
         runTime.write();
 
         Info<< "ExecutionTime = " << runTime.elapsedCpuTime() << " s"

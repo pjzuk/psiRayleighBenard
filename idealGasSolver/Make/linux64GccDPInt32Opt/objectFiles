@@ -1,0 +1,3 @@
+OBJECTS = \
+$(OBJECTS_DIR)/fixedShiftedInternalEnergyFvPatchScalarField.o\
+$(OBJECTS_DIR)/idealGasSolver.o

@@ -148,4 +148,3 @@
 
     interpolationTable<scalar> gTimeSeries(gravityTimeSeries);
     Foam::uniformDimensionedVectorField g0 = g;
-    const volVectorField& Ccells = rho.mesh().C();

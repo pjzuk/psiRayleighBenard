@@ -1,0 +1,2 @@
+include BCs/fixedShiftedInternalEnergy/fixedShiftedInternalEnergyFvPatchScalarField.dep
+include idealGasSolver.dep

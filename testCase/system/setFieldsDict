@@ -24,10 +24,10 @@ regions
 (
   boxToCell
   {
-      box (0.049 0.06 -0.01) (0.051 0.061 0.01);
+      box (0.04 0.06 -0.01) (0.051 0.061 0.01);
       fieldValues
       (
-          volVectorFieldValue U  (.001 0 0) 
+          volVectorFieldValue U  (.002 0 0) 
       );
   }
 );

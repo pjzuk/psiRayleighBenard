@@ -12,17 +12,21 @@ mv 0/Ust 0/U
 mv 0/Tst 0/T
 > oo.foam
 
+## Pertrub velocity field
+setFields
+
 ## Run
 idealGasSolver
 
 ## Run in parallel
 #decomposePar
-#mpirun -np 4 idealGasSolver -parallel > log&
+#mpirun -np 4 idealGasSolver -parallel
 #reconstructPar
 
 ## Calculate Phi
 for i in 0 [1-9] [1-9]? [1-9]??; do cp 0_orig/psiField $i/ ; done
-calculatePsi -normalize
+calculatePsi
 integrateFields psiField
+integrateFields magSqrUov2
 
 # -----------------------------------------------------------------------------

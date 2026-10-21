@@ -1,0 +1,66 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | foam-extend: Open Source CFD                    |
+|  \\    /   O peration     | Version:     4.1                                |
+|   \\  /    A nd           | Web:         http://www.foam-extend.org         |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      sampleDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+interpolationScheme cell;
+
+setFormat       raw;
+
+sets
+(
+    dataX1
+    {
+        type    midPoint;
+        axis    xyz;
+        start   ( 0    1e-3 .0 );
+        end     ( 2e-3 1e-3 .0 );
+        nPoints 1000;
+    }
+    dataX2
+    {
+        type    midPoint;
+        axis    xyz;
+        start   ( 0    1.9e-3 .0 );
+        end     ( 2e-3 1.9e-3 .0 );
+        nPoints 1000;
+    }
+    dataY1
+    {
+        type    midPoint;
+        axis    xyz;
+        start   ( 1e-3  0e-3 .0 );
+        end     ( 1e-3  2e-3 .0 );
+        nPoints 1000;
+    }
+    dataY2
+    {
+        type    midPoint;
+        axis    xyz;
+        start   ( 1.9e-3  0e-3 .0 );
+        end     ( 1.9e-3  2e-3 .0 );
+        nPoints 1000;
+    }
+
+);
+
+surfaceFormat null;
+
+surfaces        ();
+
+fields          ( T p e rho magSqrU U);
+
+
+// ************************************************************************* //

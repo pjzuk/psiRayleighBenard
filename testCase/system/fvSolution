@@ -30,10 +30,6 @@ solvers
         preconditioner DIC;
         tolerance 1e-8;
         relTol 1e-3;
-        //solver          BiCGSta;
-        //preconditioner  DILU;
-        //tolerance       1e-30;
-        //relTol          1e-16;
     }
     pFinal
     {
@@ -41,10 +37,6 @@ solvers
         preconditioner DIC;
         tolerance 1e-8;
         relTol 0;
-        //solver          BiCGSta;
-        //preconditioner  DILU;
-        //tolerance       1e-30;
-        //relTol          1e-16;
     }
     U
     {
@@ -60,21 +52,14 @@ solvers
         tolerance       1e-20;
         relTol          0;
     }
-    "(e|eSubtractAv)"
+    e
     {
         solver          BiCGStab;
         preconditioner  DILU;
         tolerance       1e-20;
         relTol          0;
     }
-    "(e|eSubtractAv)Final"
-    {
-        solver          BiCGStab;
-        preconditioner  DILU;
-        tolerance       1e-20;
-        relTol          0;
-    }
-    "(psiField)"
+    psiField
     {
         solver          PCG;
         preconditioner  DIC;

@@ -29,9 +29,9 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         60e-0;
+endTime         60.1e-0;
 
-deltaT          1.e-3;
+deltaT          1.e-2;
 
 writeControl    adjustableRunTime;
 

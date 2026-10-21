@@ -1,0 +1,120 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | foam-extend: Open Source CFD                    |
+|  \\    /   O peration     | Version:     4.1                                |
+|   \\  /    A nd           | Web:         http://www.foam-extend.org         |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+convertToMeters 1;
+
+p0x    0;
+p0h    1e-1;
+p0y    0; 
+p1y    1e-1;
+p0z   -1e-3;
+p1z    1e-3;
+
+resy    100;
+resx    100;
+
+vertices
+(
+    ( $p0x  $p0z  $p0y  )   //0
+    ( $p0h  $p0z  $p0y  )   //1
+    ( $p0h  $p1z  $p0y  )   //2
+    ( $p0x  $p1z  $p0y  )   //3
+    ( $p0x  $p0z  $p1y  )   //4
+    ( $p0h  $p0z  $p1y  )   //5
+    ( $p0h  $p1z  $p1y  )   //6
+    ( $p0x  $p1z  $p1y  )   //7
+
+
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7)  ($resx 1 $resy) simpleGrading (1 1 1) 
+    //the below grading can be executed with different OpenFOAM fork and recent version
+    //simpleGrading 
+    //(
+    //  (
+    //    (0.05 0.1  1)
+    //    (0.45 0.4  4.24994)
+    //    (0.45 0.4  0.235305)
+    //    (0.05 0.1  1)
+    //  )
+    //  (
+    //    (0.05 0.1  1)
+    //    (0.45 0.4  4.24994)
+    //    (0.45 0.4  0.235305)
+    //    (0.05 0.1  1)
+    //  )
+    //  1
+    //)
+);
+
+
+edges
+(
+);
+
+boundary
+(
+    left
+    {
+        type patch;
+        faces
+        (
+            (3 0 4 7)
+        );
+    }
+    right
+    {
+        type patch;
+        faces
+        (
+            (1 2 6 5)
+        );
+    }
+    wallBottom
+    {
+        type patch;
+        faces
+        (
+            (0 3 2 1)
+        );
+    }
+    wallTop 
+    {
+        type patch;
+        faces
+        (
+            (4 5 6 7)
+        );
+    }
+    sides 
+    {
+        type empty;
+        faces
+        (
+            (0 1 5 4)
+            (2 3 7 6)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);
+
+
+// ************************************************************************* //

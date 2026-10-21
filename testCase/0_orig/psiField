@@ -23,19 +23,27 @@ boundaryField
 {
     left
     {
-        type            zeroGradient;
+        type              fixedMeanValue;
+        meanValue         0;
+        value             uniform 0;
     }
     right
     {
-        type            zeroGradient;
+        type              fixedMeanValue;
+        meanValue         0;
+        value             uniform 0;
     }
     wallBottom
     {
-        type            zeroGradient;
+        type              fixedMeanValue;
+        meanValue         0;
+        value             uniform 0;
     }
     wallTop
     {
-        type            zeroGradient;
+        type              fixedMeanValue;
+        meanValue         0;
+        value             uniform 0;
     }
     sides
     {
